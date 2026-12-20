@@ -7,6 +7,7 @@ import { connectDB } from './config/db.js';
 import productRoutes from './routes/products.js';
 import authRoutes from './routes/auth.js';
 import chatRoutes from './routes/chat.js';
+import reviewRoutes from './routes/reviews.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,6 +35,7 @@ app.get('/', (req, res) => {
 app.use('/api/products', productRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/chat', chatRoutes);
+app.use('/api/reviews', reviewRoutes);
 
 async function startServer() {
   try {
