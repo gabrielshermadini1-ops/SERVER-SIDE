@@ -8,6 +8,8 @@ import productRoutes from './routes/products.js';
 import authRoutes from './routes/auth.js';
 import chatRoutes from './routes/chat.js';
 import reviewRoutes from './routes/reviews.js';
+import blogRoutes from './routes/blogs.js';
+import { ensureBlogPostsSeeded } from './data/seedBlogs.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,10 +38,12 @@ app.use('/api/products', productRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/blogs', blogRoutes);
 
 async function startServer() {
   try {
     await connectDB();
+    await ensureBlogPostsSeeded();
 
     app.listen(PORT, () => {
       console.log(`Server is running on http://localhost:${PORT}`);
@@ -51,3 +55,5 @@ async function startServer() {
 }
 
 startServer();
+
+

@@ -78,9 +78,19 @@ function handleRouteError(res, error, fallbackMessage) {
   return res.status(500).json({ message: fallbackMessage });
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 router.get('/', async (req, res) => {
   try {
-    const products = await Product.find();
+    const rawSearch =
+      typeof req.query.search === 'string' ? req.query.search.trim() : '';
+    const filter = rawSearch
+      ? { name: new RegExp(escapeRegex(rawSearch), 'i') }
+      : {};
+
+    const products = await Product.find(filter);
     res.json(products);
   } catch (error) {
     handleRouteError(res, error, 'Failed to fetch products');
