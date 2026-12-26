@@ -2,6 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import authMiddleware from '../middleware/auth.js';
 
 const router = Router();
 const SALT_ROUNDS = 10;
@@ -151,11 +152,31 @@ router.post('/login', async (req, res) => {
         _id: user._id,
         email: user.email,
         role,
+        warnings: Array.isArray(user.warnings) ? user.warnings : [],
       },
     });
   } catch (error) {
     console.error('Error logging in user:', error.message);
     return res.status(500).json({ message: 'Failed to log in' });
+  }
+});
+
+router.get('/me', authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.userId).select('-passwordHash');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    return res.json({
+      _id: user._id,
+      email: user.email,
+      role: user.role || 'user',
+      warnings: Array.isArray(user.warnings) ? user.warnings : [],
+    });
+  } catch (error) {
+    console.error('Error fetching current user:', error.message);
+    return res.status(500).json({ message: 'Failed to fetch user profile' });
   }
 });
 

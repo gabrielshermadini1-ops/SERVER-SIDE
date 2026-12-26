@@ -9,6 +9,7 @@ import authRoutes from './routes/auth.js';
 import chatRoutes from './routes/chat.js';
 import reviewRoutes from './routes/reviews.js';
 import blogRoutes from './routes/blogs.js';
+import userRoutes from './routes/users.js';
 import { ensureBlogPostsSeeded } from './data/seedBlogs.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -39,6 +40,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/blogs', blogRoutes);
+app.use('/api/users', userRoutes);
 
 async function startServer() {
   try {
