@@ -169,8 +169,8 @@ export const INITIAL_BLOG_POSTS = [
     readTime: '6 წთ კითხვა',
     date: '5 დეკემბერი, 2026',
     author: 'ლუკა მაისურაძე',
-    coverImage: '/blog/oled-display-guide.svg',
-    inlineImage: '/blog/oled-display-guide.svg',
+    coverImage: '/blog/oled-display-guide.jpg',
+    inlineImage: '/blog/oled-display-guide.jpg',
     inlineCaption: 'თვითმნათი პიქსელები უზრუნველყოფს იდეალურ შავ ფერსა და მაღალ კონტრასტს',
     sections: [
       {
@@ -234,5 +234,15 @@ export async function ensureBlogPostsSeeded() {
   if (existingCount === 0) {
     await BlogPost.insertMany(INITIAL_BLOG_POSTS);
     console.log(`Seeded ${INITIAL_BLOG_POSTS.length} blog posts into MongoDB`);
+  } else {
+    await BlogPost.updateOne(
+      { slug: 'oled-amoled-ltpo-guide', coverImage: '/blog/oled-display-guide.svg' },
+      {
+        $set: {
+          coverImage: '/blog/oled-display-guide.jpg',
+          inlineImage: '/blog/oled-display-guide.jpg',
+        },
+      }
+    );
   }
 }
